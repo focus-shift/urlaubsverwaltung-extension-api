@@ -7,7 +7,7 @@ import java.time.Instant;
 import java.util.UUID;
 
 @Builder
-public record CompanyVacationPublishedEventDto(
+public record CompanyVacationPublishedEventDTO(
         @NonNull UUID id,
         @NonNull String sourceId,
         @NonNull Instant createdAt,
