@@ -18,8 +18,8 @@ class PersonDTOTest {
                         .lastName("Muster")
                         .firstName("Marlene")
                         .email("marlene.muster@example.org")
-                        .permissions(Set.of(RoleDTO.USER))
-                        .notifications(Set.of(MailNotificationDTO.NOTIFICATION_EMAIL_APPLICATION_APPLIED))
+                        .permissions(Set.of("USER"))
+                        .notifications(Set.of("NOTIFICATION_EMAIL_APPLICATION_APPLIED"))
                         .build();
 
         assertThat(person).isNotNull();
@@ -29,9 +29,9 @@ class PersonDTOTest {
         assertThat(person.firstName()).isEqualTo("Marlene");
         assertThat(person.email()).isEqualTo("marlene.muster@example.org");
         assertThat(person.enabled()).isTrue();
-        assertThat(person.permissions()).containsOnly(RoleDTO.USER);
+        assertThat(person.permissions()).containsOnly("USER");
         assertThat(person.notifications())
-                .containsOnly(MailNotificationDTO.NOTIFICATION_EMAIL_APPLICATION_APPLIED);
+                .containsOnly("NOTIFICATION_EMAIL_APPLICATION_APPLIED");
     }
 
     @Test
@@ -44,8 +44,8 @@ class PersonDTOTest {
                         .firstName("Marlene")
                         .email("marlene.muster@example.org")
                         .enabled(false)
-                        .permissions(Set.of(RoleDTO.USER))
-                        .notifications(Set.of(MailNotificationDTO.NOTIFICATION_EMAIL_APPLICATION_APPLIED))
+                        .permissions(Set.of("USER"))
+                        .notifications(Set.of("NOTIFICATION_EMAIL_APPLICATION_APPLIED"))
                         .build();
 
         assertThat(person).isNotNull();
@@ -55,9 +55,9 @@ class PersonDTOTest {
         assertThat(person.firstName()).isEqualTo("Marlene");
         assertThat(person.email()).isEqualTo("marlene.muster@example.org");
         assertThat(person.enabled()).isFalse();
-        assertThat(person.permissions()).containsOnly(RoleDTO.USER);
+        assertThat(person.permissions()).containsOnly("USER");
         assertThat(person.notifications())
-                .containsOnly(MailNotificationDTO.NOTIFICATION_EMAIL_APPLICATION_APPLIED);
+                .containsOnly("NOTIFICATION_EMAIL_APPLICATION_APPLIED");
     }
 
     @Test
@@ -84,8 +84,8 @@ class PersonDTOTest {
                 .lastName("Muster")
                 .firstName("Marlene")
                 .email("marlene.muster@example.org")
-                .permissions(Set.of(RoleDTO.USER))
-                .notifications(Set.of(MailNotificationDTO.NOTIFICATION_EMAIL_APPLICATION_APPLIED))
+                .permissions(Set.of("USER"))
+                .notifications(Set.of("NOTIFICATION_EMAIL_APPLICATION_APPLIED"))
                 .build();
     }
 }
