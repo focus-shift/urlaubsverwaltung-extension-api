@@ -1,27 +1,148 @@
 package de.focus_shift.urlaubsverwaltung.extension.api.application;
 
-import lombok.Builder;
-import lombok.NonNull;
+import static java.util.Objects.requireNonNull;
 
 import java.time.Duration;
 import java.time.Instant;
 import java.util.UUID;
 
-@Builder
 public record ApplicationAllowedEventDTO(
-        @NonNull UUID id,
-        @NonNull Long sourceId,
-        @NonNull Instant createdAt,
-        @NonNull String tenantId,
-        @NonNull ApplicationPersonDTO person,
-        ApplicationPersonDTO appliedBy,
-        ApplicationPersonDTO allowedBy,
-        boolean twoStageApproval,
-        @NonNull ApplicationPeriodDTO period,
-        @NonNull VacationTypeDTO vacationType,
-        String reason,
-        @NonNull String status,
-        boolean teamInformed,
-        Duration hours
-) {
+    UUID id,
+    Long sourceId,
+    Instant createdAt,
+    String tenantId,
+    ApplicationPersonDTO person,
+    ApplicationPersonDTO appliedBy,
+    ApplicationPersonDTO allowedBy,
+    boolean twoStageApproval,
+    ApplicationPeriodDTO period,
+    VacationTypeDTO vacationType,
+    String reason,
+    String status,
+    boolean teamInformed,
+    Duration hours) {
+
+  public ApplicationAllowedEventDTO {
+    requireNonNull(id, "id must not be null");
+    requireNonNull(sourceId, "sourceId must not be null");
+    requireNonNull(createdAt, "createdAt must not be null");
+    requireNonNull(tenantId, "tenantId must not be null");
+    requireNonNull(person, "person must not be null");
+    requireNonNull(period, "period must not be null");
+    requireNonNull(vacationType, "vacationType must not be null");
+    requireNonNull(status, "status must not be null");
+  }
+
+  public static ApplicationAllowedEventDTOBuilder builder() {
+    return new ApplicationAllowedEventDTOBuilder();
+  }
+
+  /** Builder for {@link ApplicationAllowedEventDTO}. */
+  public static final class ApplicationAllowedEventDTOBuilder {
+
+    private UUID id;
+    private Long sourceId;
+    private Instant createdAt;
+    private String tenantId;
+    private ApplicationPersonDTO person;
+    private ApplicationPersonDTO appliedBy;
+    private ApplicationPersonDTO allowedBy;
+    private boolean twoStageApproval;
+    private ApplicationPeriodDTO period;
+    private VacationTypeDTO vacationType;
+    private String reason;
+    private String status;
+    private boolean teamInformed;
+    private Duration hours;
+
+    private ApplicationAllowedEventDTOBuilder() {}
+
+    public ApplicationAllowedEventDTOBuilder id(UUID id) {
+      this.id = id;
+      return this;
+    }
+
+    public ApplicationAllowedEventDTOBuilder sourceId(Long sourceId) {
+      this.sourceId = sourceId;
+      return this;
+    }
+
+    public ApplicationAllowedEventDTOBuilder createdAt(Instant createdAt) {
+      this.createdAt = createdAt;
+      return this;
+    }
+
+    public ApplicationAllowedEventDTOBuilder tenantId(String tenantId) {
+      this.tenantId = tenantId;
+      return this;
+    }
+
+    public ApplicationAllowedEventDTOBuilder person(ApplicationPersonDTO person) {
+      this.person = person;
+      return this;
+    }
+
+    public ApplicationAllowedEventDTOBuilder appliedBy(ApplicationPersonDTO appliedBy) {
+      this.appliedBy = appliedBy;
+      return this;
+    }
+
+    public ApplicationAllowedEventDTOBuilder allowedBy(ApplicationPersonDTO allowedBy) {
+      this.allowedBy = allowedBy;
+      return this;
+    }
+
+    public ApplicationAllowedEventDTOBuilder twoStageApproval(boolean twoStageApproval) {
+      this.twoStageApproval = twoStageApproval;
+      return this;
+    }
+
+    public ApplicationAllowedEventDTOBuilder period(ApplicationPeriodDTO period) {
+      this.period = period;
+      return this;
+    }
+
+    public ApplicationAllowedEventDTOBuilder vacationType(VacationTypeDTO vacationType) {
+      this.vacationType = vacationType;
+      return this;
+    }
+
+    public ApplicationAllowedEventDTOBuilder reason(String reason) {
+      this.reason = reason;
+      return this;
+    }
+
+    public ApplicationAllowedEventDTOBuilder status(String status) {
+      this.status = status;
+      return this;
+    }
+
+    public ApplicationAllowedEventDTOBuilder teamInformed(boolean teamInformed) {
+      this.teamInformed = teamInformed;
+      return this;
+    }
+
+    public ApplicationAllowedEventDTOBuilder hours(Duration hours) {
+      this.hours = hours;
+      return this;
+    }
+
+    public ApplicationAllowedEventDTO build() {
+      return new ApplicationAllowedEventDTO(
+          id,
+          sourceId,
+          createdAt,
+          tenantId,
+          person,
+          appliedBy,
+          allowedBy,
+          twoStageApproval,
+          period,
+          vacationType,
+          reason,
+          status,
+          teamInformed,
+          hours);
+    }
+  }
 }

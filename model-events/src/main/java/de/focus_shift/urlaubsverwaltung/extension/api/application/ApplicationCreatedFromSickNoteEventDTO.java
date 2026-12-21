@@ -1,26 +1,142 @@
 package de.focus_shift.urlaubsverwaltung.extension.api.application;
 
-import lombok.Builder;
-import lombok.NonNull;
+import static java.util.Objects.requireNonNull;
 
 import java.time.Duration;
 import java.time.Instant;
 import java.util.UUID;
 
-@Builder
 public record ApplicationCreatedFromSickNoteEventDTO(
-        @NonNull UUID id,
-        @NonNull Long sourceId,
-        @NonNull Instant createdAt,
-        @NonNull String tenantId,
-        @NonNull ApplicationPersonDTO person,
-        ApplicationPersonDTO appliedBy,
-        boolean twoStageApproval,
-        @NonNull ApplicationPeriodDTO period,
-        @NonNull VacationTypeDTO vacationType,
-        String reason,
-        @NonNull String status,
-        boolean teamInformed,
-        Duration hours
-) {
+    UUID id,
+    Long sourceId,
+    Instant createdAt,
+    String tenantId,
+    ApplicationPersonDTO person,
+    ApplicationPersonDTO appliedBy,
+    boolean twoStageApproval,
+    ApplicationPeriodDTO period,
+    VacationTypeDTO vacationType,
+    String reason,
+    String status,
+    boolean teamInformed,
+    Duration hours) {
+
+  public ApplicationCreatedFromSickNoteEventDTO {
+    requireNonNull(id, "id must not be null");
+    requireNonNull(sourceId, "sourceId must not be null");
+    requireNonNull(createdAt, "createdAt must not be null");
+    requireNonNull(tenantId, "tenantId must not be null");
+    requireNonNull(person, "person must not be null");
+    requireNonNull(period, "period must not be null");
+    requireNonNull(vacationType, "vacationType must not be null");
+    requireNonNull(status, "status must not be null");
+  }
+
+  public static ApplicationCreatedFromSickNoteEventDTOBuilder builder() {
+    return new ApplicationCreatedFromSickNoteEventDTOBuilder();
+  }
+
+  /** Builder for {@link ApplicationCreatedFromSickNoteEventDTO}. */
+  public static final class ApplicationCreatedFromSickNoteEventDTOBuilder {
+
+    private UUID id;
+    private Long sourceId;
+    private Instant createdAt;
+    private String tenantId;
+    private ApplicationPersonDTO person;
+    private ApplicationPersonDTO appliedBy;
+    private boolean twoStageApproval;
+    private ApplicationPeriodDTO period;
+    private VacationTypeDTO vacationType;
+    private String reason;
+    private String status;
+    private boolean teamInformed;
+    private Duration hours;
+
+    private ApplicationCreatedFromSickNoteEventDTOBuilder() {}
+
+    public ApplicationCreatedFromSickNoteEventDTOBuilder id(UUID id) {
+      this.id = id;
+      return this;
+    }
+
+    public ApplicationCreatedFromSickNoteEventDTOBuilder sourceId(Long sourceId) {
+      this.sourceId = sourceId;
+      return this;
+    }
+
+    public ApplicationCreatedFromSickNoteEventDTOBuilder createdAt(Instant createdAt) {
+      this.createdAt = createdAt;
+      return this;
+    }
+
+    public ApplicationCreatedFromSickNoteEventDTOBuilder tenantId(String tenantId) {
+      this.tenantId = tenantId;
+      return this;
+    }
+
+    public ApplicationCreatedFromSickNoteEventDTOBuilder person(ApplicationPersonDTO person) {
+      this.person = person;
+      return this;
+    }
+
+    public ApplicationCreatedFromSickNoteEventDTOBuilder appliedBy(ApplicationPersonDTO appliedBy) {
+      this.appliedBy = appliedBy;
+      return this;
+    }
+
+    public ApplicationCreatedFromSickNoteEventDTOBuilder twoStageApproval(
+        boolean twoStageApproval) {
+      this.twoStageApproval = twoStageApproval;
+      return this;
+    }
+
+    public ApplicationCreatedFromSickNoteEventDTOBuilder period(ApplicationPeriodDTO period) {
+      this.period = period;
+      return this;
+    }
+
+    public ApplicationCreatedFromSickNoteEventDTOBuilder vacationType(
+        VacationTypeDTO vacationType) {
+      this.vacationType = vacationType;
+      return this;
+    }
+
+    public ApplicationCreatedFromSickNoteEventDTOBuilder reason(String reason) {
+      this.reason = reason;
+      return this;
+    }
+
+    public ApplicationCreatedFromSickNoteEventDTOBuilder status(String status) {
+      this.status = status;
+      return this;
+    }
+
+    public ApplicationCreatedFromSickNoteEventDTOBuilder teamInformed(boolean teamInformed) {
+      this.teamInformed = teamInformed;
+      return this;
+    }
+
+    public ApplicationCreatedFromSickNoteEventDTOBuilder hours(Duration hours) {
+      this.hours = hours;
+      return this;
+    }
+
+    public ApplicationCreatedFromSickNoteEventDTO build() {
+      return new ApplicationCreatedFromSickNoteEventDTO(
+          id,
+          sourceId,
+          createdAt,
+          tenantId,
+          person,
+          appliedBy,
+          twoStageApproval,
+          period,
+          vacationType,
+          reason,
+          status,
+          teamInformed,
+          hours);
+    }
+  }
 }

@@ -1,13 +1,46 @@
 package de.focus_shift.urlaubsverwaltung.extension.api.sicknote;
 
-import java.time.Instant;
-import lombok.Builder;
-import lombok.NonNull;
+import static java.util.Objects.requireNonNull;
 
-@Builder
-public record SickNotePeriodDTO(
-        @NonNull Instant startDate,
-        @NonNull Instant endDate,
-        DayLength dayLength
-) {
+import java.time.Instant;
+
+public record SickNotePeriodDTO(Instant startDate, Instant endDate, DayLength dayLength) {
+
+  public SickNotePeriodDTO {
+    requireNonNull(startDate, "startDate must not be null");
+    requireNonNull(endDate, "endDate must not be null");
+  }
+
+  public static SickNotePeriodDTOBuilder builder() {
+    return new SickNotePeriodDTOBuilder();
+  }
+
+  /** Builder for {@link SickNotePeriodDTO}. */
+  public static final class SickNotePeriodDTOBuilder {
+
+    private Instant startDate;
+    private Instant endDate;
+    private DayLength dayLength;
+
+    private SickNotePeriodDTOBuilder() {}
+
+    public SickNotePeriodDTOBuilder startDate(Instant startDate) {
+      this.startDate = startDate;
+      return this;
+    }
+
+    public SickNotePeriodDTOBuilder endDate(Instant endDate) {
+      this.endDate = endDate;
+      return this;
+    }
+
+    public SickNotePeriodDTOBuilder dayLength(DayLength dayLength) {
+      this.dayLength = dayLength;
+      return this;
+    }
+
+    public SickNotePeriodDTO build() {
+      return new SickNotePeriodDTO(startDate, endDate, dayLength);
+    }
+  }
 }

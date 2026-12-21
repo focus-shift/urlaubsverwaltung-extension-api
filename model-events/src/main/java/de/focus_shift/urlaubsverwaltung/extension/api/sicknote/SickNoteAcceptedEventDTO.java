@@ -1,22 +1,116 @@
 package de.focus_shift.urlaubsverwaltung.extension.api.sicknote;
 
-import lombok.Builder;
-import lombok.NonNull;
+import static java.util.Objects.requireNonNull;
 
 import java.time.Instant;
 import java.util.UUID;
 
-@Builder
 public record SickNoteAcceptedEventDTO(
-        @NonNull UUID id,
-        @NonNull Long sourceId,
-        @NonNull Instant createdAt,
-        @NonNull String tenantId,
-        @NonNull SickNotePersonDTO person,
-        SickNotePersonDTO applier,
-        @NonNull String type,
-        @NonNull String status,
-        @NonNull SickNotePeriodDTO period,
-        SickNotePeriodDTO medicalCertificatePeriod
-) {
+    UUID id,
+    Long sourceId,
+    Instant createdAt,
+    String tenantId,
+    SickNotePersonDTO person,
+    SickNotePersonDTO applier,
+    String type,
+    String status,
+    SickNotePeriodDTO period,
+    SickNotePeriodDTO medicalCertificatePeriod) {
+
+  public SickNoteAcceptedEventDTO {
+    requireNonNull(id, "id must not be null");
+    requireNonNull(sourceId, "sourceId must not be null");
+    requireNonNull(createdAt, "createdAt must not be null");
+    requireNonNull(tenantId, "tenantId must not be null");
+    requireNonNull(person, "person must not be null");
+    requireNonNull(type, "type must not be null");
+    requireNonNull(status, "status must not be null");
+    requireNonNull(period, "period must not be null");
+  }
+
+  public static SickNoteAcceptedEventDTOBuilder builder() {
+    return new SickNoteAcceptedEventDTOBuilder();
+  }
+
+  /** Builder for {@link SickNoteAcceptedEventDTO}. */
+  public static final class SickNoteAcceptedEventDTOBuilder {
+
+    private UUID id;
+    private Long sourceId;
+    private Instant createdAt;
+    private String tenantId;
+    private SickNotePersonDTO person;
+    private SickNotePersonDTO applier;
+    private String type;
+    private String status;
+    private SickNotePeriodDTO period;
+    private SickNotePeriodDTO medicalCertificatePeriod;
+
+    private SickNoteAcceptedEventDTOBuilder() {}
+
+    public SickNoteAcceptedEventDTOBuilder id(UUID id) {
+      this.id = id;
+      return this;
+    }
+
+    public SickNoteAcceptedEventDTOBuilder sourceId(Long sourceId) {
+      this.sourceId = sourceId;
+      return this;
+    }
+
+    public SickNoteAcceptedEventDTOBuilder createdAt(Instant createdAt) {
+      this.createdAt = createdAt;
+      return this;
+    }
+
+    public SickNoteAcceptedEventDTOBuilder tenantId(String tenantId) {
+      this.tenantId = tenantId;
+      return this;
+    }
+
+    public SickNoteAcceptedEventDTOBuilder person(SickNotePersonDTO person) {
+      this.person = person;
+      return this;
+    }
+
+    public SickNoteAcceptedEventDTOBuilder applier(SickNotePersonDTO applier) {
+      this.applier = applier;
+      return this;
+    }
+
+    public SickNoteAcceptedEventDTOBuilder type(String type) {
+      this.type = type;
+      return this;
+    }
+
+    public SickNoteAcceptedEventDTOBuilder status(String status) {
+      this.status = status;
+      return this;
+    }
+
+    public SickNoteAcceptedEventDTOBuilder period(SickNotePeriodDTO period) {
+      this.period = period;
+      return this;
+    }
+
+    public SickNoteAcceptedEventDTOBuilder medicalCertificatePeriod(
+        SickNotePeriodDTO medicalCertificatePeriod) {
+      this.medicalCertificatePeriod = medicalCertificatePeriod;
+      return this;
+    }
+
+    public SickNoteAcceptedEventDTO build() {
+      return new SickNoteAcceptedEventDTO(
+          id,
+          sourceId,
+          createdAt,
+          tenantId,
+          person,
+          applier,
+          type,
+          status,
+          period,
+          medicalCertificatePeriod);
+    }
+  }
 }

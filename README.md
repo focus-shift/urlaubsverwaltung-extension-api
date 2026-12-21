@@ -43,6 +43,7 @@ public class PersonServiceExtensionDemo {
                 .username(UUID.randomUUID().toString())
                 .email("office@example.org")
                 .permissions(Set.of("OFFICE"))
+                .notifications(Set.of())
                 .build();
 
         PersonDTO createdPerson = personServiceExtension.create(myPerson);
