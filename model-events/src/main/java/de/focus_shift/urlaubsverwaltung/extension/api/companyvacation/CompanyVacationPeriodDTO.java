@@ -7,6 +7,7 @@ import java.time.Instant;
 public record CompanyVacationPeriodDTO(Instant startDate, Instant endDate, DayLength dayLength) {
 
   public CompanyVacationPeriodDTO {
+    requireNonNull(dayLength, "dayLength must not be null");
     requireNonNull(startDate, "startDate must not be null");
     requireNonNull(endDate, "endDate must not be null");
   }

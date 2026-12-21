@@ -14,10 +14,10 @@ public record PersonDisabledEventDTO(
     String username,
     String lastName,
     String firstName,
-    String email,
-    boolean enabled) {
+    String email) {
 
   public PersonDisabledEventDTO {
+    requireNonNull(id, "id must not be null");
     requireNonNull(createdAt, "createdAt must not be null");
     requireNonNull(tenantId, "tenantId must not be null");
     requireNonNull(personId, "personId must not be null");
@@ -53,8 +53,7 @@ public record PersonDisabledEventDTO(
         username,
         lastName,
         firstName,
-        email,
-        false);
+        email);
   }
 
   public static PersonDisabledEventDTOBuilder builder() {
@@ -72,7 +71,6 @@ public record PersonDisabledEventDTO(
     private String lastName;
     private String firstName;
     private String email;
-    private boolean enabled;
 
     private PersonDisabledEventDTOBuilder() {}
 
@@ -116,14 +114,9 @@ public record PersonDisabledEventDTO(
       return this;
     }
 
-    public PersonDisabledEventDTOBuilder enabled(boolean enabled) {
-      this.enabled = enabled;
-      return this;
-    }
-
     public PersonDisabledEventDTO build() {
       return new PersonDisabledEventDTO(
-          id, createdAt, tenantId, personId, username, lastName, firstName, email, enabled);
+          id, createdAt, tenantId, personId, username, lastName, firstName, email);
     }
   }
 }

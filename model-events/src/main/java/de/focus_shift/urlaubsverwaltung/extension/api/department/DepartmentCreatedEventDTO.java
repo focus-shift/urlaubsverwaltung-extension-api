@@ -1,5 +1,7 @@
 package de.focus_shift.urlaubsverwaltung.extension.api.department;
 
+import static java.util.Objects.requireNonNull;
+
 import java.time.Clock;
 import java.time.Instant;
 import java.util.UUID;
@@ -21,6 +23,13 @@ public record DepartmentCreatedEventDTO(
     String tenantId,
     String departmentName,
     int memberCount) {
+  public DepartmentCreatedEventDTO {
+    requireNonNull(id, "id must not be null");
+    requireNonNull(sourceId, "sourceId must not be null");
+    requireNonNull(createdAt, "createdAt must not be null");
+    requireNonNull(tenantId, "tenantId must not be null");
+    requireNonNull(departmentName, "departmentName must not be null");
+  }
 
   public static DepartmentCreatedEventDTO create(
       Long sourceId, String tenantId, String departmentName, int memberCount) {

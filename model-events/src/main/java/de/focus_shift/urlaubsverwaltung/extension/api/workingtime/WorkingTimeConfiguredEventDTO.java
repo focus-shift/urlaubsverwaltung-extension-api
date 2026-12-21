@@ -1,5 +1,7 @@
 package de.focus_shift.urlaubsverwaltung.extension.api.workingtime;
 
+import static java.util.Objects.requireNonNull;
+
 import java.time.Clock;
 import java.time.Instant;
 import java.time.LocalDate;
@@ -27,6 +29,14 @@ public record WorkingTimeConfiguredEventDTO(
     LocalDate validFrom,
     List<String> workingDays,
     String federalState) {
+  public WorkingTimeConfiguredEventDTO {
+    requireNonNull(id, "id must not be null");
+    requireNonNull(createdAt, "createdAt must not be null");
+    requireNonNull(tenantId, "tenantId must not be null");
+    requireNonNull(username, "username must not be null");
+    requireNonNull(validFrom, "validFrom must not be null");
+    requireNonNull(workingDays, "workingDays must not be null");
+  }
 
   public static WorkingTimeConfiguredEventDTO create(
       String tenantId,

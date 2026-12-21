@@ -25,6 +25,5 @@ class PersonDisabledEventDTOTest {
     assertThat(event.lastName()).isEqualTo("Muster");
     assertThat(event.firstName()).isEqualTo("Marlene");
     assertThat(event.email()).isEqualTo("marlene.muster@example.org");
-    assertThat(event.enabled()).isFalse();
   }
 }

@@ -18,6 +18,7 @@ public record PersonUpdatedEventDTO(
     boolean enabled) {
 
   public PersonUpdatedEventDTO {
+    requireNonNull(id, "id must not be null");
     requireNonNull(createdAt, "createdAt must not be null");
     requireNonNull(tenantId, "tenantId must not be null");
     requireNonNull(personId, "personId must not be null");
