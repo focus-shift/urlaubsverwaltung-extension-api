@@ -1,5 +1,7 @@
 package de.focus_shift.urlaubsverwaltung.extension.api.calendar;
 
+import static java.util.Objects.requireNonNull;
+
 import java.time.Clock;
 import java.time.Instant;
 import java.util.UUID;
@@ -14,6 +16,12 @@ import java.util.UUID;
  */
 public record PersonalCalendarCreatedEventDTO(
     UUID id, Instant createdAt, String tenantId, String username) {
+  public PersonalCalendarCreatedEventDTO {
+    requireNonNull(id, "id must not be null");
+    requireNonNull(createdAt, "createdAt must not be null");
+    requireNonNull(tenantId, "tenantId must not be null");
+    requireNonNull(username, "username must not be null");
+  }
 
   public static PersonalCalendarCreatedEventDTO create(String tenantId, String username) {
     return create(tenantId, username, Clock.systemUTC());

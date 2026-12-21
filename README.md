@@ -5,7 +5,7 @@ This project provides DTOs and service interfaces to write own extensions for [U
 
 ## Requirements
 
-This project requires Java 21 compiler.
+This project requires Java 25 compiler.
 
 
 ## Usage
@@ -42,7 +42,8 @@ public class PersonServiceExtensionDemo {
                 .lastName("Muster")
                 .username(UUID.randomUUID().toString())
                 .email("office@example.org")
-                .permissions(Set.of(RoleDTO.OFFICE))
+                .permissions(Set.of("OFFICE"))
+                .notifications(Set.of())
                 .build();
 
         PersonDTO createdPerson = personServiceExtension.create(myPerson);
@@ -73,6 +74,7 @@ The following extension points are provided:
 
 | Extension API Version | Urlaubsverwaltung Version | Java Version |
 |-----------------------|---------------------------|--------------|
+| 4.x.x                 | 6.x.x                     | 25.x         |
 | 3.x.x                 | 5.x.x                     | 21.x         |
 | 2.x.x                 | 5.x.x                     | 21.x         |
 | 1.x.x                 | 5.x.x                     | 21.x         |

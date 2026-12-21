@@ -1,22 +1,117 @@
 package de.focus_shift.urlaubsverwaltung.extension.api.sicknote;
 
-import lombok.Builder;
-import lombok.NonNull;
+import static java.util.Objects.requireNonNull;
 
 import java.time.Instant;
 import java.util.UUID;
+import org.jspecify.annotations.Nullable;
 
-@Builder
 public record SickNoteUpdatedEventDTO(
-        @NonNull UUID id,
-        @NonNull Long sourceId,
-        @NonNull Instant createdAt,
-        @NonNull String tenantId,
-        @NonNull SickNotePersonDTO person,
-        SickNotePersonDTO applier,
-        @NonNull String type,
-        @NonNull String status,
-        @NonNull SickNotePeriodDTO period,
-        SickNotePeriodDTO medicalCertificatePeriod
-) {
+    UUID id,
+    Long sourceId,
+    Instant createdAt,
+    String tenantId,
+    SickNotePersonDTO person,
+    @Nullable SickNotePersonDTO applier,
+    String type,
+    String status,
+    SickNotePeriodDTO period,
+    @Nullable SickNotePeriodDTO medicalCertificatePeriod) {
+
+  public SickNoteUpdatedEventDTO {
+    requireNonNull(id, "id must not be null");
+    requireNonNull(sourceId, "sourceId must not be null");
+    requireNonNull(createdAt, "createdAt must not be null");
+    requireNonNull(tenantId, "tenantId must not be null");
+    requireNonNull(person, "person must not be null");
+    requireNonNull(type, "type must not be null");
+    requireNonNull(status, "status must not be null");
+    requireNonNull(period, "period must not be null");
+  }
+
+  public static SickNoteUpdatedEventDTOBuilder builder() {
+    return new SickNoteUpdatedEventDTOBuilder();
+  }
+
+  /** Builder for {@link SickNoteUpdatedEventDTO}. */
+  public static final class SickNoteUpdatedEventDTOBuilder {
+
+    private @Nullable UUID id;
+    private @Nullable Long sourceId;
+    private @Nullable Instant createdAt;
+    private @Nullable String tenantId;
+    private @Nullable SickNotePersonDTO person;
+    private @Nullable SickNotePersonDTO applier;
+    private @Nullable String type;
+    private @Nullable String status;
+    private @Nullable SickNotePeriodDTO period;
+    private @Nullable SickNotePeriodDTO medicalCertificatePeriod;
+
+    private SickNoteUpdatedEventDTOBuilder() {}
+
+    public SickNoteUpdatedEventDTOBuilder id(UUID id) {
+      this.id = id;
+      return this;
+    }
+
+    public SickNoteUpdatedEventDTOBuilder sourceId(Long sourceId) {
+      this.sourceId = sourceId;
+      return this;
+    }
+
+    public SickNoteUpdatedEventDTOBuilder createdAt(Instant createdAt) {
+      this.createdAt = createdAt;
+      return this;
+    }
+
+    public SickNoteUpdatedEventDTOBuilder tenantId(String tenantId) {
+      this.tenantId = tenantId;
+      return this;
+    }
+
+    public SickNoteUpdatedEventDTOBuilder person(SickNotePersonDTO person) {
+      this.person = person;
+      return this;
+    }
+
+    public SickNoteUpdatedEventDTOBuilder applier(@Nullable SickNotePersonDTO applier) {
+      this.applier = applier;
+      return this;
+    }
+
+    public SickNoteUpdatedEventDTOBuilder type(String type) {
+      this.type = type;
+      return this;
+    }
+
+    public SickNoteUpdatedEventDTOBuilder status(String status) {
+      this.status = status;
+      return this;
+    }
+
+    public SickNoteUpdatedEventDTOBuilder period(SickNotePeriodDTO period) {
+      this.period = period;
+      return this;
+    }
+
+    public SickNoteUpdatedEventDTOBuilder medicalCertificatePeriod(
+        @Nullable SickNotePeriodDTO medicalCertificatePeriod) {
+      this.medicalCertificatePeriod = medicalCertificatePeriod;
+      return this;
+    }
+
+    public SickNoteUpdatedEventDTO build() {
+      return new SickNoteUpdatedEventDTO(
+          id,
+          sourceId,
+          createdAt,
+          tenantId,
+          person,
+          applier,
+          type,
+          status,
+          period,
+          medicalCertificatePeriod);
+    }
+  }
 }

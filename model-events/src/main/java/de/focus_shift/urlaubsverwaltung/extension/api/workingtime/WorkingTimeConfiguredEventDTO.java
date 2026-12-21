@@ -1,10 +1,13 @@
 package de.focus_shift.urlaubsverwaltung.extension.api.workingtime;
 
+import static java.util.Objects.requireNonNull;
+
 import java.time.Clock;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.UUID;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Published when a person's working time has been configured.
@@ -26,14 +29,22 @@ public record WorkingTimeConfiguredEventDTO(
     String username,
     LocalDate validFrom,
     List<String> workingDays,
-    String federalState) {
+    @Nullable String federalState) {
+  public WorkingTimeConfiguredEventDTO {
+    requireNonNull(id, "id must not be null");
+    requireNonNull(createdAt, "createdAt must not be null");
+    requireNonNull(tenantId, "tenantId must not be null");
+    requireNonNull(username, "username must not be null");
+    requireNonNull(validFrom, "validFrom must not be null");
+    requireNonNull(workingDays, "workingDays must not be null");
+  }
 
   public static WorkingTimeConfiguredEventDTO create(
       String tenantId,
       String username,
       LocalDate validFrom,
       List<String> workingDays,
-      String federalState) {
+      @Nullable String federalState) {
     return create(tenantId, username, validFrom, workingDays, federalState, Clock.systemUTC());
   }
 
@@ -42,7 +53,7 @@ public record WorkingTimeConfiguredEventDTO(
       String username,
       LocalDate validFrom,
       List<String> workingDays,
-      String federalState,
+      @Nullable String federalState,
       Clock clock) {
     return new WorkingTimeConfiguredEventDTO(
         UUID.randomUUID(),

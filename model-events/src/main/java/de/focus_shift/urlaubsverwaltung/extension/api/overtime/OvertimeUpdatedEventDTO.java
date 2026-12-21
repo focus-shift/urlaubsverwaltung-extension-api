@@ -1,5 +1,7 @@
 package de.focus_shift.urlaubsverwaltung.extension.api.overtime;
 
+import static java.util.Objects.requireNonNull;
+
 import java.time.Clock;
 import java.time.Duration;
 import java.time.Instant;
@@ -27,6 +29,16 @@ public record OvertimeUpdatedEventDTO(
     LocalDate startDate,
     LocalDate endDate,
     Duration duration) {
+  public OvertimeUpdatedEventDTO {
+    requireNonNull(id, "id must not be null");
+    requireNonNull(sourceId, "sourceId must not be null");
+    requireNonNull(createdAt, "createdAt must not be null");
+    requireNonNull(tenantId, "tenantId must not be null");
+    requireNonNull(username, "username must not be null");
+    requireNonNull(startDate, "startDate must not be null");
+    requireNonNull(endDate, "endDate must not be null");
+    requireNonNull(duration, "duration must not be null");
+  }
 
   public static OvertimeUpdatedEventDTO create(
       Long sourceId,

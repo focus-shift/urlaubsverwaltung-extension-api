@@ -1,5 +1,7 @@
 package de.focus_shift.urlaubsverwaltung.extension.api.person;
 
+import static java.util.Objects.requireNonNull;
+
 import java.time.Clock;
 import java.time.Instant;
 import java.util.List;
@@ -24,6 +26,15 @@ public record PersonPermissionsChangedEventDTO(
     List<String> currentPermissions,
     List<String> grantedPermissions,
     List<String> revokedPermissions) {
+  public PersonPermissionsChangedEventDTO {
+    requireNonNull(id, "id must not be null");
+    requireNonNull(createdAt, "createdAt must not be null");
+    requireNonNull(tenantId, "tenantId must not be null");
+    requireNonNull(username, "username must not be null");
+    requireNonNull(currentPermissions, "currentPermissions must not be null");
+    requireNonNull(grantedPermissions, "grantedPermissions must not be null");
+    requireNonNull(revokedPermissions, "revokedPermissions must not be null");
+  }
 
   public static PersonPermissionsChangedEventDTO create(
       String tenantId,
