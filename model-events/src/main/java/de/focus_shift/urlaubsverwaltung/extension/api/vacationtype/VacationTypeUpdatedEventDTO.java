@@ -6,6 +6,7 @@ import java.time.Instant;
 import java.util.Locale;
 import java.util.Map;
 import java.util.UUID;
+import org.jspecify.annotations.Nullable;
 
 public record VacationTypeUpdatedEventDTO(
     UUID id,
@@ -36,16 +37,16 @@ public record VacationTypeUpdatedEventDTO(
   /** Builder for {@link VacationTypeUpdatedEventDTO}. */
   public static final class VacationTypeUpdatedEventDTOBuilder {
 
-    private UUID id;
-    private Instant createdAt;
-    private String tenantId;
-    private Long sourceId;
-    private String category;
+    private @Nullable UUID id;
+    private @Nullable Instant createdAt;
+    private @Nullable String tenantId;
+    private @Nullable Long sourceId;
+    private @Nullable String category;
     private boolean requiresApprovalToApply;
     private boolean requiresApprovalToCancel;
-    private String color;
+    private @Nullable String color;
     private boolean visibleToEveryone;
-    private Map<Locale, String> label;
+    private @Nullable Map<Locale, String> label;
 
     private VacationTypeUpdatedEventDTOBuilder() {}
 

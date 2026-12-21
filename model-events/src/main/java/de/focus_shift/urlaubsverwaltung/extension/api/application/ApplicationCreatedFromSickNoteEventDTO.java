@@ -5,6 +5,7 @@ import static java.util.Objects.requireNonNull;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.UUID;
+import org.jspecify.annotations.Nullable;
 
 public record ApplicationCreatedFromSickNoteEventDTO(
     UUID id,
@@ -12,14 +13,14 @@ public record ApplicationCreatedFromSickNoteEventDTO(
     Instant createdAt,
     String tenantId,
     ApplicationPersonDTO person,
-    ApplicationPersonDTO appliedBy,
+    @Nullable ApplicationPersonDTO appliedBy,
     boolean twoStageApproval,
     ApplicationPeriodDTO period,
     VacationTypeDTO vacationType,
-    String reason,
+    @Nullable String reason,
     String status,
     boolean teamInformed,
-    Duration hours) {
+    @Nullable Duration hours) {
 
   public ApplicationCreatedFromSickNoteEventDTO {
     requireNonNull(id, "id must not be null");
@@ -39,19 +40,19 @@ public record ApplicationCreatedFromSickNoteEventDTO(
   /** Builder for {@link ApplicationCreatedFromSickNoteEventDTO}. */
   public static final class ApplicationCreatedFromSickNoteEventDTOBuilder {
 
-    private UUID id;
-    private Long sourceId;
-    private Instant createdAt;
-    private String tenantId;
-    private ApplicationPersonDTO person;
-    private ApplicationPersonDTO appliedBy;
+    private @Nullable UUID id;
+    private @Nullable Long sourceId;
+    private @Nullable Instant createdAt;
+    private @Nullable String tenantId;
+    private @Nullable ApplicationPersonDTO person;
+    private @Nullable ApplicationPersonDTO appliedBy;
     private boolean twoStageApproval;
-    private ApplicationPeriodDTO period;
-    private VacationTypeDTO vacationType;
-    private String reason;
-    private String status;
+    private @Nullable ApplicationPeriodDTO period;
+    private @Nullable VacationTypeDTO vacationType;
+    private @Nullable String reason;
+    private @Nullable String status;
     private boolean teamInformed;
-    private Duration hours;
+    private @Nullable Duration hours;
 
     private ApplicationCreatedFromSickNoteEventDTOBuilder() {}
 
@@ -80,7 +81,8 @@ public record ApplicationCreatedFromSickNoteEventDTO(
       return this;
     }
 
-    public ApplicationCreatedFromSickNoteEventDTOBuilder appliedBy(ApplicationPersonDTO appliedBy) {
+    public ApplicationCreatedFromSickNoteEventDTOBuilder appliedBy(
+        @Nullable ApplicationPersonDTO appliedBy) {
       this.appliedBy = appliedBy;
       return this;
     }
@@ -102,7 +104,7 @@ public record ApplicationCreatedFromSickNoteEventDTO(
       return this;
     }
 
-    public ApplicationCreatedFromSickNoteEventDTOBuilder reason(String reason) {
+    public ApplicationCreatedFromSickNoteEventDTOBuilder reason(@Nullable String reason) {
       this.reason = reason;
       return this;
     }
@@ -117,7 +119,7 @@ public record ApplicationCreatedFromSickNoteEventDTO(
       return this;
     }
 
-    public ApplicationCreatedFromSickNoteEventDTOBuilder hours(Duration hours) {
+    public ApplicationCreatedFromSickNoteEventDTOBuilder hours(@Nullable Duration hours) {
       this.hours = hours;
       return this;
     }

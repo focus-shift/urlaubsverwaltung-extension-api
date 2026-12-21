@@ -4,6 +4,7 @@ import static java.util.Objects.requireNonNull;
 
 import java.time.Instant;
 import java.util.UUID;
+import org.jspecify.annotations.Nullable;
 
 public record CompanyVacationDeletedEventDTO(
     UUID id, String sourceId, Instant createdAt, String tenantId) {
@@ -22,10 +23,10 @@ public record CompanyVacationDeletedEventDTO(
   /** Builder for {@link CompanyVacationDeletedEventDTO}. */
   public static final class CompanyVacationDeletedEventDTOBuilder {
 
-    private UUID id;
-    private String sourceId;
-    private Instant createdAt;
-    private String tenantId;
+    private @Nullable UUID id;
+    private @Nullable String sourceId;
+    private @Nullable Instant createdAt;
+    private @Nullable String tenantId;
 
     private CompanyVacationDeletedEventDTOBuilder() {}
 

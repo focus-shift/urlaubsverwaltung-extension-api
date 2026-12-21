@@ -2,10 +2,12 @@ package de.focus_shift.urlaubsverwaltung.extension.api.application;
 
 import static java.util.Objects.requireNonNull;
 
+import org.jspecify.annotations.Nullable;
+
 public record VacationTypeDTO(
     Long sourceId,
     String category,
-    String translationKey,
+    @Nullable String translationKey,
     boolean requiresApprovalToApply,
     boolean requiresApprovalToCancel,
     String color,
@@ -24,12 +26,12 @@ public record VacationTypeDTO(
   /** Builder for {@link VacationTypeDTO}. */
   public static final class VacationTypeDTOBuilder {
 
-    private Long sourceId;
-    private String category;
-    private String translationKey;
+    private @Nullable Long sourceId;
+    private @Nullable String category;
+    private @Nullable String translationKey;
     private boolean requiresApprovalToApply;
     private boolean requiresApprovalToCancel;
-    private String color;
+    private @Nullable String color;
     private boolean visibleToEveryone;
 
     private VacationTypeDTOBuilder() {}
@@ -44,7 +46,7 @@ public record VacationTypeDTO(
       return this;
     }
 
-    public VacationTypeDTOBuilder translationKey(String translationKey) {
+    public VacationTypeDTOBuilder translationKey(@Nullable String translationKey) {
       this.translationKey = translationKey;
       return this;
     }

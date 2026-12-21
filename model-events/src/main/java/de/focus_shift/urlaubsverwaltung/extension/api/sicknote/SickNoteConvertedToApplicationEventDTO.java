@@ -4,6 +4,7 @@ import static java.util.Objects.requireNonNull;
 
 import java.time.Instant;
 import java.util.UUID;
+import org.jspecify.annotations.Nullable;
 
 public record SickNoteConvertedToApplicationEventDTO(
     UUID id,
@@ -11,11 +12,11 @@ public record SickNoteConvertedToApplicationEventDTO(
     Instant createdAt,
     String tenantId,
     SickNotePersonDTO person,
-    SickNotePersonDTO applier,
+    @Nullable SickNotePersonDTO applier,
     String type,
     String status,
     SickNotePeriodDTO period,
-    SickNotePeriodDTO medicalCertificatePeriod) {
+    @Nullable SickNotePeriodDTO medicalCertificatePeriod) {
 
   public SickNoteConvertedToApplicationEventDTO {
     requireNonNull(id, "id must not be null");
@@ -35,16 +36,16 @@ public record SickNoteConvertedToApplicationEventDTO(
   /** Builder for {@link SickNoteConvertedToApplicationEventDTO}. */
   public static final class SickNoteConvertedToApplicationEventDTOBuilder {
 
-    private UUID id;
-    private Long sourceId;
-    private Instant createdAt;
-    private String tenantId;
-    private SickNotePersonDTO person;
-    private SickNotePersonDTO applier;
-    private String type;
-    private String status;
-    private SickNotePeriodDTO period;
-    private SickNotePeriodDTO medicalCertificatePeriod;
+    private @Nullable UUID id;
+    private @Nullable Long sourceId;
+    private @Nullable Instant createdAt;
+    private @Nullable String tenantId;
+    private @Nullable SickNotePersonDTO person;
+    private @Nullable SickNotePersonDTO applier;
+    private @Nullable String type;
+    private @Nullable String status;
+    private @Nullable SickNotePeriodDTO period;
+    private @Nullable SickNotePeriodDTO medicalCertificatePeriod;
 
     private SickNoteConvertedToApplicationEventDTOBuilder() {}
 
@@ -73,7 +74,8 @@ public record SickNoteConvertedToApplicationEventDTO(
       return this;
     }
 
-    public SickNoteConvertedToApplicationEventDTOBuilder applier(SickNotePersonDTO applier) {
+    public SickNoteConvertedToApplicationEventDTOBuilder applier(
+        @Nullable SickNotePersonDTO applier) {
       this.applier = applier;
       return this;
     }
@@ -94,7 +96,7 @@ public record SickNoteConvertedToApplicationEventDTO(
     }
 
     public SickNoteConvertedToApplicationEventDTOBuilder medicalCertificatePeriod(
-        SickNotePeriodDTO medicalCertificatePeriod) {
+        @Nullable SickNotePeriodDTO medicalCertificatePeriod) {
       this.medicalCertificatePeriod = medicalCertificatePeriod;
       return this;
     }

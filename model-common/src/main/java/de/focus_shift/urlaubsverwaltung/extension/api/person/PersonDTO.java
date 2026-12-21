@@ -3,6 +3,7 @@ package de.focus_shift.urlaubsverwaltung.extension.api.person;
 import static java.util.Objects.requireNonNull;
 
 import java.util.Set;
+import org.jspecify.annotations.Nullable;
 
 /**
  * A person of the Urlaubsverwaltung.
@@ -20,7 +21,7 @@ import java.util.Set;
  *     Urlaubsverwaltung.
  */
 public record PersonDTO(
-    Long id,
+    @Nullable Long id,
     String username,
     String lastName,
     String firstName,
@@ -54,18 +55,18 @@ public record PersonDTO(
   /** Builder for {@link PersonDTO}. */
   public static final class PersonDTOBuilder {
 
-    private Long id;
-    private String username;
-    private String lastName;
-    private String firstName;
-    private String email;
+    private @Nullable Long id;
+    private @Nullable String username;
+    private @Nullable String lastName;
+    private @Nullable String firstName;
+    private @Nullable String email;
     private boolean enabled = true;
-    private Set<String> permissions;
-    private Set<String> notifications;
+    private @Nullable Set<String> permissions;
+    private @Nullable Set<String> notifications;
 
     private PersonDTOBuilder() {}
 
-    public PersonDTOBuilder id(Long id) {
+    public PersonDTOBuilder id(@Nullable Long id) {
       this.id = id;
       return this;
     }

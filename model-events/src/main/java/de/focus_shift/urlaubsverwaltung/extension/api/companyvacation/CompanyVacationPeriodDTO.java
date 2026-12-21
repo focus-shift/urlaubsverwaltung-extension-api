@@ -3,6 +3,7 @@ package de.focus_shift.urlaubsverwaltung.extension.api.companyvacation;
 import static java.util.Objects.requireNonNull;
 
 import java.time.Instant;
+import org.jspecify.annotations.Nullable;
 
 public record CompanyVacationPeriodDTO(Instant startDate, Instant endDate, DayLength dayLength) {
 
@@ -19,9 +20,9 @@ public record CompanyVacationPeriodDTO(Instant startDate, Instant endDate, DayLe
   /** Builder for {@link CompanyVacationPeriodDTO}. */
   public static final class CompanyVacationPeriodDTOBuilder {
 
-    private Instant startDate;
-    private Instant endDate;
-    private DayLength dayLength;
+    private @Nullable Instant startDate;
+    private @Nullable Instant endDate;
+    private @Nullable DayLength dayLength;
 
     private CompanyVacationPeriodDTOBuilder() {}
 

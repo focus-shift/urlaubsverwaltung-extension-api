@@ -4,6 +4,7 @@ import static java.util.Objects.requireNonNull;
 
 import java.time.Instant;
 import java.util.UUID;
+import org.jspecify.annotations.Nullable;
 
 public record SickNoteAcceptedEventDTO(
     UUID id,
@@ -11,11 +12,11 @@ public record SickNoteAcceptedEventDTO(
     Instant createdAt,
     String tenantId,
     SickNotePersonDTO person,
-    SickNotePersonDTO applier,
+    @Nullable SickNotePersonDTO applier,
     String type,
     String status,
     SickNotePeriodDTO period,
-    SickNotePeriodDTO medicalCertificatePeriod) {
+    @Nullable SickNotePeriodDTO medicalCertificatePeriod) {
 
   public SickNoteAcceptedEventDTO {
     requireNonNull(id, "id must not be null");
@@ -35,16 +36,16 @@ public record SickNoteAcceptedEventDTO(
   /** Builder for {@link SickNoteAcceptedEventDTO}. */
   public static final class SickNoteAcceptedEventDTOBuilder {
 
-    private UUID id;
-    private Long sourceId;
-    private Instant createdAt;
-    private String tenantId;
-    private SickNotePersonDTO person;
-    private SickNotePersonDTO applier;
-    private String type;
-    private String status;
-    private SickNotePeriodDTO period;
-    private SickNotePeriodDTO medicalCertificatePeriod;
+    private @Nullable UUID id;
+    private @Nullable Long sourceId;
+    private @Nullable Instant createdAt;
+    private @Nullable String tenantId;
+    private @Nullable SickNotePersonDTO person;
+    private @Nullable SickNotePersonDTO applier;
+    private @Nullable String type;
+    private @Nullable String status;
+    private @Nullable SickNotePeriodDTO period;
+    private @Nullable SickNotePeriodDTO medicalCertificatePeriod;
 
     private SickNoteAcceptedEventDTOBuilder() {}
 
@@ -73,7 +74,7 @@ public record SickNoteAcceptedEventDTO(
       return this;
     }
 
-    public SickNoteAcceptedEventDTOBuilder applier(SickNotePersonDTO applier) {
+    public SickNoteAcceptedEventDTOBuilder applier(@Nullable SickNotePersonDTO applier) {
       this.applier = applier;
       return this;
     }
@@ -94,7 +95,7 @@ public record SickNoteAcceptedEventDTO(
     }
 
     public SickNoteAcceptedEventDTOBuilder medicalCertificatePeriod(
-        SickNotePeriodDTO medicalCertificatePeriod) {
+        @Nullable SickNotePeriodDTO medicalCertificatePeriod) {
       this.medicalCertificatePeriod = medicalCertificatePeriod;
       return this;
     }

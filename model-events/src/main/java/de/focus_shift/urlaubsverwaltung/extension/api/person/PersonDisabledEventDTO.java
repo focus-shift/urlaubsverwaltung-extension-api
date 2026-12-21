@@ -5,6 +5,7 @@ import static java.util.Objects.requireNonNull;
 import java.time.Clock;
 import java.time.Instant;
 import java.util.UUID;
+import org.jspecify.annotations.Nullable;
 
 public record PersonDisabledEventDTO(
     UUID id,
@@ -63,14 +64,14 @@ public record PersonDisabledEventDTO(
   /** Builder for {@link PersonDisabledEventDTO}. */
   public static final class PersonDisabledEventDTOBuilder {
 
-    private UUID id;
-    private Instant createdAt;
-    private String tenantId;
-    private Long personId;
-    private String username;
-    private String lastName;
-    private String firstName;
-    private String email;
+    private @Nullable UUID id;
+    private @Nullable Instant createdAt;
+    private @Nullable String tenantId;
+    private @Nullable Long personId;
+    private @Nullable String username;
+    private @Nullable String lastName;
+    private @Nullable String firstName;
+    private @Nullable String email;
 
     private PersonDisabledEventDTOBuilder() {}
 

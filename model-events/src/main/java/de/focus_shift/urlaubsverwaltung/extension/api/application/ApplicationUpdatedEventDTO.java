@@ -5,6 +5,7 @@ import static java.util.Objects.requireNonNull;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.UUID;
+import org.jspecify.annotations.Nullable;
 
 public record ApplicationUpdatedEventDTO(
     UUID id,
@@ -12,15 +13,15 @@ public record ApplicationUpdatedEventDTO(
     Instant createdAt,
     String tenantId,
     ApplicationPersonDTO person,
-    ApplicationPersonDTO appliedBy,
-    ApplicationPersonDTO updatedBy,
+    @Nullable ApplicationPersonDTO appliedBy,
+    @Nullable ApplicationPersonDTO updatedBy,
     boolean twoStageApproval,
     ApplicationPeriodDTO period,
     VacationTypeDTO vacationType,
-    String reason,
+    @Nullable String reason,
     String status,
     boolean teamInformed,
-    Duration hours) {
+    @Nullable Duration hours) {
 
   public ApplicationUpdatedEventDTO {
     requireNonNull(id, "id must not be null");
@@ -40,20 +41,20 @@ public record ApplicationUpdatedEventDTO(
   /** Builder for {@link ApplicationUpdatedEventDTO}. */
   public static final class ApplicationUpdatedEventDTOBuilder {
 
-    private UUID id;
-    private Long sourceId;
-    private Instant createdAt;
-    private String tenantId;
-    private ApplicationPersonDTO person;
-    private ApplicationPersonDTO appliedBy;
-    private ApplicationPersonDTO updatedBy;
+    private @Nullable UUID id;
+    private @Nullable Long sourceId;
+    private @Nullable Instant createdAt;
+    private @Nullable String tenantId;
+    private @Nullable ApplicationPersonDTO person;
+    private @Nullable ApplicationPersonDTO appliedBy;
+    private @Nullable ApplicationPersonDTO updatedBy;
     private boolean twoStageApproval;
-    private ApplicationPeriodDTO period;
-    private VacationTypeDTO vacationType;
-    private String reason;
-    private String status;
+    private @Nullable ApplicationPeriodDTO period;
+    private @Nullable VacationTypeDTO vacationType;
+    private @Nullable String reason;
+    private @Nullable String status;
     private boolean teamInformed;
-    private Duration hours;
+    private @Nullable Duration hours;
 
     private ApplicationUpdatedEventDTOBuilder() {}
 
@@ -82,12 +83,12 @@ public record ApplicationUpdatedEventDTO(
       return this;
     }
 
-    public ApplicationUpdatedEventDTOBuilder appliedBy(ApplicationPersonDTO appliedBy) {
+    public ApplicationUpdatedEventDTOBuilder appliedBy(@Nullable ApplicationPersonDTO appliedBy) {
       this.appliedBy = appliedBy;
       return this;
     }
 
-    public ApplicationUpdatedEventDTOBuilder updatedBy(ApplicationPersonDTO updatedBy) {
+    public ApplicationUpdatedEventDTOBuilder updatedBy(@Nullable ApplicationPersonDTO updatedBy) {
       this.updatedBy = updatedBy;
       return this;
     }
@@ -107,7 +108,7 @@ public record ApplicationUpdatedEventDTO(
       return this;
     }
 
-    public ApplicationUpdatedEventDTOBuilder reason(String reason) {
+    public ApplicationUpdatedEventDTOBuilder reason(@Nullable String reason) {
       this.reason = reason;
       return this;
     }
@@ -122,7 +123,7 @@ public record ApplicationUpdatedEventDTO(
       return this;
     }
 
-    public ApplicationUpdatedEventDTOBuilder hours(Duration hours) {
+    public ApplicationUpdatedEventDTOBuilder hours(@Nullable Duration hours) {
       this.hours = hours;
       return this;
     }

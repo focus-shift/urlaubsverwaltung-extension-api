@@ -3,6 +3,7 @@ package de.focus_shift.urlaubsverwaltung.extension.api.sicknote;
 import static java.util.Objects.requireNonNull;
 
 import java.time.Instant;
+import org.jspecify.annotations.Nullable;
 
 public record SickNotePeriodDTO(Instant startDate, Instant endDate, DayLength dayLength) {
 
@@ -19,9 +20,9 @@ public record SickNotePeriodDTO(Instant startDate, Instant endDate, DayLength da
   /** Builder for {@link SickNotePeriodDTO}. */
   public static final class SickNotePeriodDTOBuilder {
 
-    private Instant startDate;
-    private Instant endDate;
-    private DayLength dayLength;
+    private @Nullable Instant startDate;
+    private @Nullable Instant endDate;
+    private @Nullable DayLength dayLength;
 
     private SickNotePeriodDTOBuilder() {}
 

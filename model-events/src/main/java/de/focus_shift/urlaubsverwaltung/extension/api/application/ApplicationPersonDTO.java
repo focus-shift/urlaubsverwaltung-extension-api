@@ -2,6 +2,8 @@ package de.focus_shift.urlaubsverwaltung.extension.api.application;
 
 import static java.util.Objects.requireNonNull;
 
+import org.jspecify.annotations.Nullable;
+
 public record ApplicationPersonDTO(Long personId, String username) {
 
   public ApplicationPersonDTO {
@@ -16,8 +18,8 @@ public record ApplicationPersonDTO(Long personId, String username) {
   /** Builder for {@link ApplicationPersonDTO}. */
   public static final class ApplicationPersonDTOBuilder {
 
-    private Long personId;
-    private String username;
+    private @Nullable Long personId;
+    private @Nullable String username;
 
     private ApplicationPersonDTOBuilder() {}
 
